@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F8F9F1;
+  --color-foreground: #1B4332;
+  --color-primary: #2D6A4F;
+  --color-primary-foreground: #F8F9F1;
+  --color-secondary: #4A3728;
+  --color-secondary-foreground: #F8F9F1;
+  --color-accent: #74C69D;
+  --color-accent-foreground: #1B4332;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1B4332;
+  --color-border: #D8E0D5;
+  --color-input: #D8E0D5;
+  --color-ring: #2D6A4F;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-border, currentColor);
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+}
+
+.eco-gradient {
+  background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%);
+}
+
+.eco-card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-primary/30;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Card base */
+.card {
+  @apply bg-white rounded-2xl border border-secondary/10;
+}
+
+/* Subtle page background */
+.page-bg {
+  @apply bg-[#F7F9F7] min-h-screen;
+}

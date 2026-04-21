@@ -1,0 +1,34 @@
+{
+  "name": "Ko'chat Bozor — Smart Nursery",
+  "short_name": "Ko'chatBozor",
+  "description": "O'zbekistondagi ilk raqamli ko'chat bozori va aqlli navbat tizimi.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0fdf4",
+  "theme_color": "#16a34a",
+  "lang": "uz",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ko'chatlar",
+      "short_name": "Ko'chatlar",
+      "url": "/plants",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Navbatim",
+      "short_name": "Navbat",
+      "url": "/queue",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any" }]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(timeout 5 npx ts-node src/server.ts)",
+      "Bash(netstat -ano)",
+      "Bash(curl -s \"http://localhost:5000/socket.io/?EIO=4&transport=polling\")",
+      "Bash(curl:*)",
+      "Bash(wmic process:*)",
+      "Bash(tasklist /FI \"PID eq 11368\" /FO LIST)",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(e['eventName']\\) for e in data]\")",
+      "Bash(npx prisma:*)",
+      "Bash(node_modules/.bin/prisma generate:*)",
+      "Bash(npm install:*)",
+      "Bash(node:*)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(node_modules/.bin/prisma db:*)",
+      "Bash(npx tsc:*)",
+      "Bash(sqlite3:*)",
+      "Bash(npx ts-node -e ':*)"
+    ]
+  }
+}

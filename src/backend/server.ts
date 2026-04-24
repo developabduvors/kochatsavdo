@@ -64,6 +64,18 @@ const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`🌐 Frontend URL: ${process.env.FRONTEND_URL || 'http://localhost:3000'}`);
+  
+  // Render.com serverini uxlamasligi uchun har 14 daqiqada o'zini ping qilish (Self-Ping)
+  const PING_INTERVAL = 14 * 60 * 1000; // 14 daqiqa
+  const renderUrl = process.env.RENDER_EXTERNAL_URL || "https://kochatdokon.onrender.com"; // Render URL
+  
+  setInterval(() => {
+    console.log('⏰ Self-pinging to keep server awake...');
+    fetch(`${renderUrl}/api/health`)
+      .then(res => res.json())
+      .then(() => console.log('✅ Self-ping successful'))
+      .catch(err => console.error('❌ Self-ping failed:', err.message));
+  }, PING_INTERVAL);
 });
 
 export { io };
